@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="description" content="A personal music page made to feel like a late night, all your own.">
+    <title>Afterglow — your personal frequency</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="drive-scene" id="drive-scene" aria-hidden="true">
+      <video class="drive-visual" autoplay muted loop playsinline preload="auto">
+        <source src="./car_AKKU1003_HSRP.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Afterglow home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AFTERGLOW<span class="wordmark-dot">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> YOUR OWN LITTLE CORNER OF THE INTERNET</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <div class="hero-kicker-row">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A PERSONAL FREQUENCY <span class="eyebrow-index">NO. 001</span></p>
+          </div>
+          <h1 id="headline">A little world<br>made for <span class="name-wrap"><span id="name-display">YOU</span><span class="name-period">.</span></span></h1>
+          <p class="intro">The lights are low. The volume is yours.<br>Stay a while and make yourself at home.</p>
+          <div class="name-control">
+            <label for="display-name">THIS SPACE BELONGS TO</label>
+            <div class="name-input-wrap">
+              <input id="display-name" type="text" maxlength="28" value="DEV. AKKU KATIYAR" autocomplete="nickname" aria-label="Your display name" readonly>
+            </div>
+          </div>
+          <div class="player-card home-player-card">
+            <div class="cover-art" aria-hidden="true">
+              <div class="cover-ring ring-a"></div><div class="cover-ring ring-b"></div>
+              <span class="cover-symbol">✳</span>
+              <span class="cover-sticker">SIDE A<br>AFTER HOURS</span>
+            </div>
+            <div class="track-info">
+              <span class="track-kicker"><span class="equalizer-icon" aria-hidden="true"><i></i><i></i><i></i></span> NOW PLAYING</span>
+              <label class="sr-only" for="track-title">Song title</label>
+              <input id="track-title" class="track-title" type="text" maxlength="60" value="Clip soundtrack" aria-label="Song title" readonly>
+              <label class="sr-only" for="track-artist">Artist name</label>
+              <input id="track-artist" class="track-artist" type="text" maxlength="60" value="Audio from supplied video" aria-label="Artist name" readonly>
+              <div class="progress-row">
+                <span id="elapsed">00:00</span>
+                <input id="seek" class="seek" type="range" min="0" max="100" value="0" aria-label="Seek through song" disabled>
+                <span id="duration">LIVE</span>
+              </div>
+            </div>
+            <button id="play-button" class="play-button" type="button" aria-label="Play audio" aria-pressed="false">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1.1 1.1 0 0 1 0 1.8l-10 6.2a1.1 1.1 0 0 1-1.6-.9z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="social-profiles" aria-label="Social profiles">
+          <span class="social-kicker">FIND ME ON</span>
+          <div class="social-profile">
+            <span class="social-platform">INSTAGRAM</span>
+            <span class="social-edit"><span aria-hidden="true">@</span><input id="instagram-handle" type="text" maxlength="30" value="AKKU.NOX" autocomplete="off" aria-label="Instagram handle" readonly hidden><a id="instagram-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram" hidden></a><span id="instagram-placeholder" class="social-placeholder">handle not set</span></span>
+          </div>
+          <div class="social-profile">
+            <span class="social-platform">GITHUB</span>
+            <span class="social-edit"><span aria-hidden="true">/</span><input id="github-handle" type="text" maxlength="39" value="your4kku" autocomplete="off" aria-label="GitHub username" readonly hidden><a id="github-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub" hidden></a><span id="github-placeholder" class="social-placeholder">handle not set</span></span>
+          </div>
+        </div>
+        <div class="hero-foot"><span>INDEPENDENTLY YOURS</span><span class="hero-foot-line"></span><span>SCROLL TO FEEL IT</span><span aria-hidden="true">↓</span></div>
+      </section>
+
+      <section class="player-section" id="player" aria-labelledby="player-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE SOUNDTRACK</p>
+            <h2 id="player-heading">Set the mood.</h2>
+          </div>
+          <p class="section-aside">Your page, your sound.<br>Press play when you’re ready.</p>
+        </div>
+
+        <div class="sound-options">
+          <button id="video-track-button" class="option-chip selected" type="button">
+            <span class="option-icon">♫</span><span><strong>Clip soundtrack</strong><small>audio from your supplied video</small></span><span class="chip-check">✓</span>
+          </button>
+          <button id="sample-button" class="option-chip" type="button">
+            <span class="option-icon">♫</span><span><strong>Original loop</strong><small>made here, just for this page</small></span><span class="chip-check">✓</span>
+          </button>
+        </div>
+        <div class="player-bottom">
+          <p id="player-status" class="player-status" role="status">Sound autoplays when your browser allows it; otherwise press Play.</p>
+          <label class="volume-control"><span>VOLUME</span><input id="volume" type="range" min="0" max="100" value="64" aria-label="Volume"><span id="volume-label">64%</span></label>
+        </div>
+        <p id="site-settings-status" class="site-settings-status" role="status" hidden></p>
+      </section>
+
+      <section class="lyrics-section" aria-labelledby="lyrics-heading" hidden>
+        <div class="lyrics-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> WORDS IN THE AIR</p>
+          <h2 id="lyrics-heading">Let the words<br>find their place.</h2>
+          <p>Bring lyrics you wrote or have permission to use. Add timestamps to cue each line, or let them flow evenly with the track.</p>
+          <label class="sr-only" for="lyrics-input">Your lyrics or transcript, one line per row</label>
+          <textarea id="lyrics-input" maxlength="5000" placeholder="Paste your own lyrics or transcript — one line per row.&#10;&#10;Optional timing: 00:12 | your line here"></textarea>
+          <div class="lyrics-actions">
+            <button id="show-lyrics" type="button">Show lyrics mode <span aria-hidden="true">↗</span></button>
+            <span id="lyrics-count">0 LINES</span>
+          </div>
+        </div>
+        <div class="lyrics-display" id="lyrics-display" aria-live="polite">
+          <div class="lyrics-display-top"><span><i class="live-dot"></i> LYRIC SPACE</span><span id="lyrics-index">— / —</span></div>
+          <div class="lyric-stage">
+            <span class="lyric-ornament" aria-hidden="true">“</span>
+            <p id="current-lyric">Your words<br>will live here.</p>
+            <p id="next-lyric" class="next-lyric">A line at a time, in your own rhythm.</p>
+          </div>
+          <div class="lyrics-display-bottom">
+            <button id="previous-lyric" type="button" aria-label="Previous lyric line" disabled>←</button>
+            <div class="lyric-progress"><span id="lyric-progress-bar"></span></div>
+            <button id="next-lyric-button" type="button" aria-label="Next lyric line" disabled>→</button>
+          </div>
+          <p class="lyrics-limit">Only visible while this page is open and your Mac is awake. Websites cannot draw over the secure Lock Screen or stay visible during sleep.</p>
+        </div>
+      </section>
+
+      <section class="note-section">
+        <span class="note-star" aria-hidden="true">✳</span>
+        <p>Somewhere between the last song<br>and the next good idea.</p>
+        <span class="note-caption">TAKE YOUR TIME HERE</span>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark footer-brand" href="#"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>AFTERGLOW<span class="wordmark-dot">.</span></span></a>
+      <span>MADE BY <span id="footer-name">DEV. AKKU KATIYAR</span>, WITH FEELING.</span>
+      <span class="footer-local"><span class="live-dot"></span> AUDIO STAYS ON YOUR DEVICE</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a0d">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Owner access — Afterglow</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+    <script src="./config.js" defer></script>
+    <script src="./admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <a class="wordmark admin-brand" href="./" aria-label="Afterglow home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>AFTERGLOW<span class="wordmark-dot">.</span></span>
+      </a>
+      <section class="admin-panel" aria-labelledby="admin-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PRIVATE SETTINGS</p>
+        <h1 id="admin-title">Owner access.</h1>
+        <p class="admin-description">Sign in with the owner account provisioned in Supabase. Public visitors can read these settings, but only an authorized account can change them.</p>
+        <p id="admin-status" class="admin-status" role="status">Checking Supabase configuration…</p>
+
+        <form id="login-form" class="admin-form" hidden>
+          <label for="login-email">Owner email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button type="submit">Sign in</button>
+        </form>
+
+        <form id="settings-form" class="admin-form" hidden>
+          <p class="admin-account">Signed in as <span id="account-email"></span></p>
+          <label for="setting-name">Display name</label>
+          <input id="setting-name" type="text" maxlength="28" required>
+          <label for="setting-track">Song on the page</label>
+          <select id="setting-track">
+            <option value="sample">Original ambient loop</option>
+            <option value="video">Clip soundtrack — supplied video</option>
+          </select>
+          <label for="setting-instagram">Instagram handle (optional)</label>
+          <input id="setting-instagram" type="text" maxlength="30" autocomplete="off">
+          <label for="setting-github">GitHub username (optional)</label>
+          <input id="setting-github" type="text" maxlength="39" autocomplete="off">
+          <div class="admin-actions">
+            <button type="submit">Save changes</button>
+            <button id="logout-button" class="admin-secondary" type="button">Sign out</button>
+          </div>
+        </form>
+      </section>
+      <a class="admin-back" href="./">← Back to the site</a>
+    </main>
+  </body>
+</html>
