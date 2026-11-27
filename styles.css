@@ -53,7 +53,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .eyebrow-line { display: inline-block; width: 22px; height: 1px; background: currentColor; }
 .eyebrow-index { margin-left: 13px; color: #666861; font-size: 8px; }
 h1 { margin: 31px 0 22px; font-size: clamp(56px, 7vw, 100px); font-weight: 500; letter-spacing: -.075em; line-height: .96; }
-.name-wrap { color: var(--lime); }
+.name-wrap { display: inline-block; color: var(--lime); font-size: clamp(1.05rem, 8vw, .55em); line-height: 1.15; white-space: nowrap; }
 .name-period { color: var(--pink); }
 .intro { color: #a7a69e; font-size: 14px; line-height: 1.85; letter-spacing: .015em; }
 .name-control { display: flex; align-items: center; gap: 19px; margin-top: 40px; }

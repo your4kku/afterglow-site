@@ -1,6 +1,7 @@
 "use strict";
 
 const nameInput = document.querySelector("#display-name");
+const nameDisplay = document.querySelector("#name-display");
 const footerName = document.querySelector("#footer-name");
 const titleInput = document.querySelector("#track-title");
 const artistInput = document.querySelector("#track-artist");
@@ -55,6 +56,7 @@ let synthBuffer;
 
 function setName(value) {
   const cleanName = value.trim().slice(0, 28);
+  nameDisplay.textContent = cleanName || "you";
   footerName.textContent = (cleanName || "you").toLocaleUpperCase();
   document.title = `${cleanName || "Your"}'s Afterglow`;
 }
