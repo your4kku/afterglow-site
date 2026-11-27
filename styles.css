@@ -212,13 +212,13 @@ button.option-chip { font-size: inherit; }
     background: linear-gradient(90deg, rgba(9,10,13,.25) 0%, rgba(9,10,13,.14) 50%, rgba(9,10,13,.06) 100%),
       linear-gradient(0deg, rgba(9,10,13,.38) 0%, rgba(9,10,13,.12) 30%, rgba(9,10,13,.04) 72%, rgba(9,10,13,.08) 100%);
   }
-  .hero { min-height: calc(100svh - 68px); grid-template-columns: 1fr; align-items: start; gap: 6px; padding: 12px 25px 88px; }
-  .hero-copy { min-height: calc(100svh - 168px); padding: 0; }.hero h1 { margin-top: 12px; font-size: clamp(53px, 12vw, 84px); }
+  .hero { min-height: calc(100svh - 68px); grid-template-columns: 1fr; align-items: start; gap: 6px; padding: 2px 25px 88px; }
+  .hero-copy { min-height: calc(100svh - 144px); padding: 0; }.hero h1 { margin-top: 2px; font-size: clamp(53px, 12vw, 84px); }
   .hero-kicker-row { align-items: flex-start; flex-direction: column; gap: 12px; }
   .intro { font-size: 13px; line-height: 1.6; }
-  .name-control { margin-top: 18px; }
-  .social-profiles { right: 25px; bottom: 48px; left: 25px; gap: 10px 12px; }
-  .hero-foot { right: 25px; bottom: 27px; left: 25px; }
+  .name-control { margin-top: 12px; }
+  .social-profiles { right: 25px; bottom: 36px; left: 25px; gap: 10px 12px; }
+  .hero-foot { right: 25px; bottom: 15px; left: 25px; }
   .player-section { padding: 74px 24px 75px; }
   .lyrics-section { grid-template-columns: 1fr; gap: 28px; padding: 70px 24px 76px; }
   .lyrics-display { min-height: 320px; }
